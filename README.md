@@ -1,49 +1,68 @@
-# QuickCall
+# Basic Calling App (QuickCall)
 
 ## Overview
 
-QuickCall is a custom Android dialer-style application built using Kotlin and Jetpack Compose.
-It provides a modern UI for dialing, incoming, outgoing, and active call states, while actual calls are handled by the system dialer.
+This project is a basic calling app UI built using Kotlin and Jetpack Compose.
+It demonstrates call flow handling, state management, and screen transitions without real telephony integration.
 
 ---
 
-## Approach
+## Implementation Approach
 
-* **State-driven UI**
-  The UI is controlled using a single source of truth (`CallData`) managed inside `CallViewModel`.
+* **State Management**
 
-* **Separation of Concerns**
+  * Used a single state model (`CallData`) to manage all call-related data.
+  * Implemented call states: Idle → Calling → Ringing → Active → Ended.
+  * Managed state updates using `ViewModel` and `StateFlow`.
 
-  * `ViewModel` handles state and UI logic
-  * `UI (Compose)` renders based on state
-  * `Utils` handle permissions and dialer interactions
+* **UI Architecture**
 
-* **Reactive Flow**
+  * Built using Jetpack Compose.
+  * Each screen is modular:
 
-  * Uses `StateFlow` for real-time UI updates
-  * UI automatically reacts to state changes
+    * DialPad Screen
+    * Incoming Call Screen
+    * Outgoing Call Screen
+    * Active Call Screen
+  * Used a central handler (`CallScreenHandler`) to switch UI based on state.
 
-* **Reusable Components**
+* **Call Flow Handling**
 
-  * Modular UI structure (DialPad, Incoming, Outgoing, Active)
-  * Reusable components like buttons
+  * Dial action triggers “Calling” state.
+  * Incoming calls are simulated using a trigger.
+  * Accept → moves to Active state with timer.
+  * End call resets state to Idle.
+  * Mute and Speaker are handled as UI state toggles.
 
-* **System Interaction**
+* **Navigation**
 
-  * Uses `Intent.ACTION_CALL` to initiate calls
-  * Requires runtime permissions (CALL_PHONE, READ_CONTACTS, etc.)
-  * Does not fully replace the system dialer
+  * Navigation is state-driven instead of using Navigation components.
+  * UI automatically updates based on current call state.
+
+* **Utilities**
+
+  * Permission handling for call and contacts.
+  * Contact name mapping from phone number.
+  * Helper for initiating calls using system dialer.
 
 ---
 
-## Features
+## Features Implemented
 
-* Custom Dial Pad UI
-* Incoming / Outgoing / Active Call Screens
-* Call Timer UI
-* Mute and Speaker UI Controls
-* Contact Name Fetching
-* Fake Call Simulation for testing
+* Dial Pad with number input and delete
+* Outgoing Call Screen with call status
+* Incoming Call Screen (simulated)
+* Active Call Screen with timer
+* Mute and Speaker toggle (UI only)
+* End call from any state
+* Contact name fetching (bonus)
+
+---
+
+## Notes
+
+* Real calling is not implemented; system dialer is used via intent.
+* Focus is on UI, state management, and clean architecture.
 
 ---
 
@@ -51,22 +70,11 @@ It provides a modern UI for dialing, incoming, outgoing, and active call states,
 
 * Kotlin
 * Jetpack Compose
-* StateFlow and Coroutines
-
----
-
-## Structure
-
-```
-ui/           → Compose UI screens  
-viewmodel/    → State management  
-utils/        → Permissions and dial handling  
-model/        → Data classes  
-```
+* MVVM Architecture
+* StateFlow & Coroutines
 
 ---
 
 ## Summary
 
-QuickCall focuses on building a clean and modular dialer UI with proper state management.
-It simulates and represents call states visually, while actual calling functionality is handled by the system dialer.
+The app focuses on clean code structure, modular UI, and proper state handling to simulate a real calling experience while keeping the implementation simple and maintainable.
